@@ -82,6 +82,12 @@ variable "instance_type" {
   default     = "t3a.micro"
 }
 
+variable "root_volume_type" {
+  description = "EBS volume type of the instances root volume (e.g. gp2, gp3)"
+  type        = string
+  default     = "gp3"
+}
+
 variable "autoscaling" {
   description = "Autoscaling configuration"
   type = object({
