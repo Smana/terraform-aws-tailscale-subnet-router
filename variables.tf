@@ -117,6 +117,12 @@ variable "resources_to_tag" {
   description = "list of resources we want to tag on aws_launch_template"
 }
 
+variable "root_volume_size" {
+  description = "Size of the root EBS volume in GiB"
+  type        = number
+  default     = 20
+}
+
 variable "tags" {
   description = "Default tags for all the resources"
   type        = map(string)
