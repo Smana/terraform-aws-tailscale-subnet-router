@@ -82,6 +82,12 @@ variable "instance_type" {
   default     = "t3a.micro"
 }
 
+variable "root_volume_size" {
+  description = "Size of the EC2 root volume in GiB"
+  type        = number
+  default     = 20
+}
+
 variable "autoscaling" {
   description = "Autoscaling configuration"
   type = object({
