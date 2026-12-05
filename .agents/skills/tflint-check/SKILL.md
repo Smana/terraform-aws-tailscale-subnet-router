@@ -14,3 +14,4 @@ This repository configures tflint in `.tflint.hcl`, and CI runs it through `task
 3. When tflint is not installed, say so in the pull request instead of skipping silently.
 
 4. Run it again after every rebase.
+5. Keep the fixes in the same commit as the change.
