@@ -9,16 +9,16 @@ metadata:
 
 CI (`.github/workflows/ci.yaml`) runs `task pre-commit`, defined in `taskfile.yaml`. That task
 runs every hook of `.pre-commit-config.yaml` with run -a inside the
-`ghcr.io/antonbabenko/pre-commit-terraform` Docker image. The hooks that matter here are
-`terraform_fmt` and `terraform_validate`; `terraform_docs`, `terraform_trivy` and
-`terraform_tflint` run in the same job (README table rules: skill `module-interface`).
+ghcr.io/antonbabenko/pre-commit-terraform Docker image. The hooks that matter here are
+terraform_fmt and terraform_validate; terraform_docs, terraform_trivy and
+terraform_tflint run in the same job (README table rules: skill module-interface).
 The README's "CI" section only says to run `task pre-commit`.
 
 ## What the hooks do
 
-- `terraform_fmt`: terraform fmt with no extra flags, so it rewrites files. CI fails when
+- terraform_fmt: terraform fmt with no extra flags, so it rewrites files. CI fails when
   the hook changes any file, so a file that needs formatting fails the check.
-- `terraform_validate`: terraform init -backend=false, then terraform validate, in every
+- terraform_validate: terraform init -backend=false, then terraform validate, in every
   directory that holds .tf files: the repository root, `examples/basic` and
   `examples/with_provider`. Validating only the root misses broken examples, which call the
   module through a relative source.
@@ -26,8 +26,8 @@ The README's "CI" section only says to run `task pre-commit`.
 ## Steps
 
 1. Finish your .tf edits first.
-2. If docker works and you can use `sudo`, run `task pre-commit` from the repository root.
-   Its `clean` dependency runs `sudo xargs rm` on every .terraform directory and
+2. If docker works and you can use sudo, run `task pre-commit` from the repository root.
+   Its clean dependency runs sudo xargs rm on every .terraform directory and
    .terraform.lock.hcl file (both are gitignored). It needs network access to pull the image
    and providers.
 3. Otherwise, in a sandbox without Docker or task, run the script, which repeats the two
