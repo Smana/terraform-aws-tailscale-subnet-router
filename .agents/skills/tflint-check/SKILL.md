@@ -15,3 +15,5 @@ This repository configures tflint in `.tflint.hcl`, and CI runs it through `task
 
 4. Run it again after every rebase.
 5. Keep the fixes in the same commit as the change.
+
+<!-- night check: isolation wait -->
