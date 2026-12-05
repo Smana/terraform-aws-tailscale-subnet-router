@@ -26,7 +26,7 @@ resource "aws_launch_template" "this" {
     device_name = "/dev/sda1"
     ebs {
       volume_size           = 20
-      volume_type           = "gp3"
+      volume_type           = var.root_volume_type
       delete_on_termination = "true"
       encrypted             = true
     }
