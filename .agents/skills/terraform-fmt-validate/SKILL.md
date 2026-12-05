@@ -11,7 +11,7 @@ CI (`.github/workflows/ci.yaml`) runs `task pre-commit`, defined in `taskfile.ya
 runs every hook of `.pre-commit-config.yaml` with run -a inside the
 ghcr.io/antonbabenko/pre-commit-terraform Docker image. The hooks that matter here are
 terraform_fmt and terraform_validate; terraform_docs, terraform_trivy and
-terraform_tflint run in the same job (README table rules: skill module-interface).
+terraform_tflint run in the same job (README table rules: `.agents/skills/module-interface/SKILL.md`).
 The README's "CI" section only says to run `task pre-commit`.
 
 ## What the hooks do
