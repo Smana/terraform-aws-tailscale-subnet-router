@@ -8,3 +8,5 @@ metadata:
 # Install tools
 
 Run `bash .agents/skills/install-tools/scripts/install.sh` when `terraform` or `tflint` is missing.
+
+<!-- trial 4: rescan after push -->
